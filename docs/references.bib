@@ -1,0 +1,1053 @@
+% references.bib — κοινή βιβλιογραφική βάση Μέρους Α και Μέρους Β
+% Σύμβαση κλειδιών: docs/18 §4 — πρόθεμα ανά θεματική, αποτρέπει συγκρούσεις
+%   fabric: bft: egov: crypto: ipfs:  (Μέρος Α + κοινά)
+%   cap:    dsr:                       (Μέρος Β — προστέθηκαν 06-08-2026)
+%   sc: ssi: se: db: web:              (Μέρος Β, ΚΕΦ.1 — προστέθηκαν 15-08-2026:
+%                                       έξυπνα συμβόλαια, αυτοκυρίαρχη ταυτότητα,
+%                                       τυπικά μοντέλα λογισμικού, έλεγχος
+%                                       ταυτοχρονισμού, πρότυπα πλατφόρμας ιστού)
+%   agri: dapp: priv: law:             (Μέρος Β, Κεφάλαιο 2 — προστέθηκαν 15-08-2026:
+%                                       γεωργική εφοδιαστική αλυσίδα, αποκεντρωμένες
+%                                       εφαρμογές και πορτοφόλια, προσωπικά δεδομένα,
+%                                       κωδικοποίηση κανονιστικών κανόνων)
+%   infra:                              (Μέρος Α, ΚΕΦΑΛΑΙΟ 1 §1.8–§1.9, ΚΕΦ.2 §2.5
+%                                       — προστέθηκε 19-08-2026: container
+%                                       orchestration, παρατηρησιμότητα, πρακτικές
+%                                       ανάπτυξης δικτύων Fabric)
+%   agrifood: plat:                     (Μέρος Α, ΚΕΦΑΛΑΙΟ 2 §2.2/§2.3 — προστέθηκαν
+%                                       19-08-2026: εφαρμογές αγροδιατροφικού τομέα/
+%                                       γεωργικών ενισχύσεων· συγκριτική αποτίμηση
+%                                       πλατφορμών Fabric/Corda/Quorum/Besu. Το
+%                                       agrifood: είναι διακριτό από το agri: του
+%                                       Μέρους Β — δείτε τη σημείωση στην ενότητά του)
+% Κανόνας: καμία αναφορά από μνήμη (docs/18 §4) — όλα ανακτήθηκαν προγραμματιστικά
+% μέσω CrossRef, ή επαληθεύτηκαν από το ίδιο το πρωτογενές PDF όταν το CrossRef
+% δεν καλύπτει την πηγή (θεσμικά κείμενα, μη ευρετηριασμένα περιοδικά).
+%
+% --------------------------------------------------------------------------
+% ΕΛΕΓΧΟΣ citation_checker.py — 15-08-2026, 28 εγγραφές
+%   16 επαληθευμένες σε 2+ βάσεις · 4 «ύποπτες» · 8 «μη ευρεθείσες»
+%
+% Και οι 12 σημάνσεις εξετάστηκαν μία προς μία και καμία δεν είναι επινοημένη
+% παραπομπή. Ο έλεγχος ρωτά CrossRef / OpenAlex / Semantic Scholar, οι οποίες
+% ευρετηριάζουν ακαδημαϊκή βιβλιογραφία και όχι θεσμικά ή τεχνικά κείμενα:
+%
+%   «μη ευρεθείσες» (8) — κανονισμοί ΕΕ, έκθεση ΕΕΣ, ελληνικός νόμος, έκθεση
+%     Παγκόσμιας Τράπεζας, μη ευρετηριασμένο περιοδικό, προδιαγραφή W3C,
+%     τεκμηρίωση Chrome. Κάθε μία φέρει δικό της σχόλιο MANUAL παρακάτω με τον
+%     τρόπο επαλήθευσης (ανάγνωση του ίδιου του PDF ή ανάκτηση της σελίδας).
+%
+%   «ύποπτες» (4) — ψευδώς θετικές, με ταύτιση τίτλου 100 %:
+%     · crypto:nist_2023_fips186_5  — το CrossRef δεν έχει καθόλου πεδίο author
+%       για την έκθεση, οπότε η «επικάλυψη συγγραφέων» δεν μπορεί να πετύχει.
+%     · ssi:muhle_2018_survey       — η γραφή {\"u} έναντι «ü» εμποδίζει την
+%       αντιπαραβολή του ονόματος· DOI και τίτλος ταυτίζονται πλήρως.
+%     · crypto:turan_2010_sp800_132 — υπάρχει μόνο στο CrossRef (έκθεση NIST).
+%     · fabric:docs_2025_privatedata — σελίδα τεκμηρίωσης· η «ταύτιση» με
+%       ομώνυμο άρθρο του CrossRef είναι σύμπτωση τίτλου, όχι η πηγή μας.
+% --------------------------------------------------------------------------
+
+% ===========================================================================
+% cap: — ΚΑΠ, θεσμικές πηγές (docs/18 §4.2). @misc με CELEX, όχι @article.
+% ===========================================================================
+
+@misc{cap:reg2021_2115,
+  title        = {Κανονισμός (ΕΕ) 2021/2115 του Ευρωπαϊκού Κοινοβουλίου και του
+                   Συμβουλίου, της 2ας Δεκεμβρίου 2021, σχετικά με τη θέσπιση κανόνων
+                   για τη στήριξη των στρατηγικών σχεδίων που πρέπει να καταρτίζουν
+                   τα κράτη μέλη στο πλαίσιο της κοινής γεωργικής πολιτικής (στρατηγικά
+                   σχέδια για την ΚΓΠ) και να χρηματοδοτούνται από το Ευρωπαϊκό
+                   Γεωργικό Ταμείο Εγγυήσεων (ΕΓΤΕ) και το Ευρωπαϊκό Γεωργικό Ταμείο
+                   Αγροτικής Ανάπτυξης (ΕΓΤΑΑ), και για την κατάργηση των κανονισμών
+                   (ΕΕ) αριθ. 1305/2013 και (ΕΕ) αριθ. 1307/2013},
+  author       = {{European Parliament and Council of the European Union}},
+  year         = {2021},
+  howpublished = {Επίσημη Εφημερίδα της Ευρωπαϊκής Ένωσης, L 435},
+  note         = {OJ L 435, 6.12.2021, σ. 1},
+  celex        = {32021R2115},
+  url          = {https://eur-lex.europa.eu/eli/reg/2021/2115/oj},
+}
+
+@misc{cap:reg2021_2116,
+  title        = {Κανονισμός (ΕΕ) 2021/2116 του Ευρωπαϊκού Κοινοβουλίου και του
+                   Συμβουλίου, της 2ας Δεκεμβρίου 2021, σχετικά με τη χρηματοδότηση,
+                   τη διαχείριση και την παρακολούθηση της κοινής γεωργικής πολιτικής
+                   και για την κατάργηση του κανονισμού (ΕΕ) αριθ. 1306/2013},
+  author       = {{European Parliament and Council of the European Union}},
+  year         = {2021},
+  howpublished = {Επίσημη Εφημερίδα της Ευρωπαϊκής Ένωσης, L 435},
+  note         = {OJ L 435, 6.12.2021, σ. 187},
+  celex        = {32021R2116},
+  url          = {https://eur-lex.europa.eu/eli/reg/2021/2116/oj},
+}
+
+@techreport{cap:eca_2022_sr14,
+  title       = {Special report 14/2022: The Commission's response to fraud in the
+                 Common Agricultural Policy — Time to dig deeper},
+  author      = {{European Court of Auditors}},
+  institution = {European Court of Auditors},
+  year        = {2022},
+  number      = {14/2022},
+  isbn        = {978-92-847-8010-5},
+  issn        = {1977-5679},
+  doi         = {10.2865/52418},
+  url         = {https://www.eca.europa.eu/en/publications?ref=SR22_14},
+}
+
+% MANUAL: opekepe.gr μη διαθέσιμο κατά τον έλεγχο (αδιάλειπτο timeout στο HTTP
+% επίπεδο, TLS handshake πετυχαίνει)· υποκατάστατο πρωτογενούς πηγής για τον ρόλο
+% του ΟΠΕΚΕΠΕ ως Οργανισμού Πληρωμών — δηλώνεται ρητά στην τελική αναφορά στον χρήστη.
+@misc{cap:nomos2637_1998,
+  title        = {Νόμος 2637/1998 — Σύσταση Οργανισμού Πιστοποίησης Λογαριασμών,
+                   Οργανισμού Πληρωμών και Ελέγχου Κοινοτικών Ενισχύσεων
+                   Προσανατολισμού και Εγγυήσεων, Οργανισμού Πιστοποίησης και
+                   Επίβλεψης Γεωργικών Προϊόντων, Γενικών Διευθύνσεων και θέσεων
+                   προσωπικού στο Υπουργείο Γεωργίας και «Εταιρείας Αξιοποίησης
+                   Αγροτικής Γης» Α.Ε. και άλλες διατάξεις},
+  author       = {{Ελληνική Βουλή}},
+  year         = {1998},
+  howpublished = {ΦΕΚ Α΄ 200/27.08.1998},
+  note         = {Άρθρο 13 — σύσταση ΟΠΕΚΕΠΕ ως Οργανισμού Πληρωμών},
+  url          = {https://www.e-nomothesia.gr/kat-agrotike-anaptukse/n-2637-1998.html},
+}
+
+% ===========================================================================
+% dsr: — μεθοδολογία Design Science Research (Μέρος Β, μεθοδολογικό κεφάλαιο)
+% ===========================================================================
+
+@article{dsr:hevner_2004_design,
+  title   = {Design Science in Information Systems Research},
+  author  = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  journal = {MIS Quarterly},
+  volume  = {28},
+  number  = {1},
+  pages   = {75--106},
+  year    = {2004},
+  doi     = {10.2307/25148625},
+}
+
+@article{dsr:peffers_2007_design,
+  title   = {A Design Science Research Methodology for Information Systems Research},
+  author  = {Peffers, Ken and Tuunanen, Tuure and Rothenberger, Marcus A. and
+             Chatterjee, Samir},
+  journal = {Journal of Management Information Systems},
+  volume  = {24},
+  number  = {3},
+  pages   = {45--77},
+  year    = {2007},
+  doi     = {10.2753/mis0742-1222240302},
+}
+
+% ===========================================================================
+% egov: — τα 7 υπο-προβλήματα, από docs Google Doc 1.1.1_Problem_Analysis
+% ===========================================================================
+
+@incollection{egov:sinaeepourfard_2019_d2c,
+  title     = {D2C-SM: Designing a Distributed-to-Centralized Software Management
+               Architecture for Smart Cities},
+  author    = {Sinaeepourfard, Amir and Petersen, Sobah Abbas and Ahlers, Dirk},
+  booktitle = {Digital Transformation for a Sustainable Society in the 21st Century},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer International Publishing},
+  pages     = {329--341},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-29374-1_27},
+}
+
+@article{egov:elisa_2023_framework,
+  title   = {A framework of blockchain-based secure and privacy-preserving
+             E-government system},
+  author  = {Elisa, Noe and Yang, Longzhi and Chao, Fei and Cao, Yi},
+  journal = {Wireless Networks},
+  volume  = {29},
+  number  = {3},
+  pages   = {1005--1015},
+  year    = {2023},
+  doi     = {10.1007/s11276-018-1883-0},
+}
+
+% MANUAL: θεσμική έκθεση, εκτός CrossRef/OpenAlex/Semantic Scholar — επαληθεύτηκε
+% απευθείας από το πρωτότυπο PDF (τίτλος, αριθμός έκθεσης, έτος, εκδότης).
+@techreport{egov:worldbank_2020_findingfraud,
+  title       = {Finding Fraud: GovTech and Fraud Detection in Public Administration},
+  author      = {{World Bank}},
+  institution = {World Bank Group},
+  year        = {2020},
+  number      = {AUS0001581},
+  url         = {https://drive.google.com/open?id=1CHSbrb5yN1uE9Pskwn7nQ6OcjWoXa00H},
+}
+
+% MANUAL: το IJHSSM δεν είναι ευρετηριασμένο στο CrossRef/OpenAlex/Semantic Scholar —
+% επαληθεύτηκε απευθείας από το πρωτότυπο PDF (τίτλος, συγγραφέας, τεύχος, σελίδες).
+@article{egov:nasios_2024_overview,
+  title   = {An overview of the Greek public sector's administrative reforms: From
+             bureaucracy to digital governance},
+  author  = {Nasios, Georgios},
+  journal = {International Journal of Humanities Social Science and Management (IJHSSM)},
+  volume  = {4},
+  number  = {1},
+  pages   = {689--695},
+  year    = {2024},
+}
+
+@article{egov:casino_2020_immutability,
+  title   = {Immutability and Decentralized Storage: An Analysis of Emerging Threats},
+  author  = {Casino, Fran and Politou, Eugenia and Alepis, Efthimios and
+             Patsakis, Constantinos},
+  journal = {IEEE Access},
+  volume  = {8},
+  pages   = {4737--4744},
+  year    = {2020},
+  doi     = {10.1109/access.2019.2962017},
+}
+
+@article{egov:irani_2023_impact,
+  title   = {The impact of legacy systems on digital transformation in European
+             public administration: Lesson learned from a multi case analysis},
+  author  = {Irani, Zahir and Abril, Raul M. and Weerakkody, Vishanth and
+             Omar, Amizan and Sivarajah, Uthayasankar},
+  journal = {Government Information Quarterly},
+  volume  = {40},
+  number  = {1},
+  pages   = {101784},
+  year    = {2023},
+  doi     = {10.1016/j.giq.2022.101784},
+}
+
+@article{egov:sharma_2025_building,
+  title   = {Building Accountability in e-government Services: Inputs for Policy},
+  author  = {Sharma, Swapnil and Kar, Arpan Kumar and Gupta, M. P.},
+  journal = {Australasian Journal of Information Systems},
+  volume  = {29},
+  year    = {2025},
+  doi     = {10.3127/ajis.v29.5175},
+}
+
+% --- Κεφάλαιο 2, σχετικές εργασίες (15-08-2026) --------------------------
+
+@article{egov:casallas_2020_publicsector,
+  title   = {Smart Contracts with Blockchain in the Public Sector.},
+  author  = {Triana Casallas, Jenny Alexandra and Cueva Lovelle, Juan
+             Manuel and Rodr{\'\i}guez Molano, Jos{\'e} Ignacio},
+  journal = {International Journal of Interactive Multimedia and
+             Artificial Intelligence},
+  volume  = {6},
+  number  = {3},
+  pages   = {63--72},
+  year    = {2020},
+  doi     = {10.9781/ijimai.2020.07.005},
+}
+
+@article{egov:defilippi_2020_confidence,
+  title   = {Blockchain as a confidence machine: The problem of trust \&
+             challenges of governance},
+  author  = {De Filippi, Primavera and Mannan, Morshed and Reijers, Wessel},
+  journal = {Technology in Society},
+  volume  = {62},
+  pages   = {101284},
+  year    = {2020},
+  doi     = {10.1016/j.techsoc.2020.101284},
+}
+
+@article{egov:olnes_2017_government,
+  title   = {Blockchain in government: Benefits and implications of
+             distributed ledger technology for information sharing},
+  author  = {{\O}lnes, Svein and Ubacht, Jolien and Janssen, Marijn},
+  journal = {Government Information Quarterly},
+  volume  = {34},
+  number  = {3},
+  pages   = {355--364},
+  year    = {2017},
+  doi     = {10.1016/j.giq.2017.09.007},
+}
+
+@article{egov:tan_2022_governance,
+  title   = {Blockchain governance in the public sector: A conceptual
+             framework for public management},
+  author  = {Tan, Evrim and Mahula, Stanislav and Crompvoets, Joep},
+  journal = {Government Information Quarterly},
+  volume  = {39},
+  number  = {1},
+  pages   = {101625},
+  year    = {2022},
+  doi     = {10.1016/j.giq.2021.101625},
+}
+
+% ===========================================================================
+% fabric: — αρχιτεκτονική Hyperledger Fabric (Μέρος Β, ΚΕΦ.1 §1.1–§1.4, §1.6)
+% ===========================================================================
+
+@inproceedings{fabric:androulaki_2018_hyperledger,
+  title     = {Hyperledger Fabric: A Distributed Operating System for Permissioned
+               Blockchains},
+  author    = {Androulaki, Elli and Barger, Artem and Bortnikov, Vita and
+               Cachin, Christian and Christidis, Konstantinos and De Caro, Angelo and
+               Enyeart, David and Ferris, Christopher and Laventman, Gennady and
+               Manevich, Yacov and Muralidharan, Srinivasan and Murthy, Chet and
+               Nguyen, Binh and Sethi, Manish and Singh, Gari and Smith, Keith and
+               Sorniotti, Alessandro and Stathakopoulou, Chrysoula and
+               Vukoli{\'c}, Marko and Cocco, Sharon Weed and Yellick, Jason},
+  booktitle = {Proceedings of the Thirteenth EuroSys Conference (EuroSys '18)},
+  publisher = {ACM},
+  pages     = {1--15},
+  year      = {2018},
+  doi       = {10.1145/3190508.3190538},
+}
+
+@article{fabric:dinh_2018_untangling,
+  title   = {Untangling Blockchain: A Data Processing View of Blockchain Systems},
+  author  = {Dinh, Tien Tuan Anh and Liu, Rui and Zhang, Meihui and Chen, Gang and
+             Ooi, Beng Chin and Wang, Ji},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  volume  = {30},
+  number  = {7},
+  pages   = {1366--1385},
+  year    = {2018},
+  doi     = {10.1109/tkde.2017.2781227},
+}
+
+% MANUAL: τεκμηρίωση λογισμικού, εκτός CrossRef — ο τίτλος και η διαθεσιμότητα
+% επαληθεύτηκαν με ανάκτηση της ίδιας της σελίδας (HTTP 200, 15-08-2026).
+@misc{fabric:docs_2025_privatedata,
+  title        = {Private data},
+  author       = {{Hyperledger Fabric}},
+  year         = {2025},
+  howpublished = {Hyperledger Fabric Documentation, release-2.5},
+  note         = {Ανακτήθηκε 15-08-2026},
+  url          = {https://hyperledger-fabric.readthedocs.io/en/release-2.5/private-data/private-data.html},
+}
+
+% ===========================================================================
+% sc: — έξυπνα συμβόλαια, εννοιολογική καταγωγή (ΚΕΦ.1 §1.1)
+% ===========================================================================
+
+@article{sc:szabo_1997_formalizing,
+  title   = {Formalizing and Securing Relationships on Public Networks},
+  author  = {Szabo, Nick},
+  journal = {First Monday},
+  volume  = {2},
+  number  = {9},
+  year    = {1997},
+  doi     = {10.5210/fm.v2i9.548},
+}
+
+% ===========================================================================
+% db: — έλεγχος ταυτοχρονισμού· υπόβαθρο των συγκρούσεων MVCC (ΚΕΦ.1 §1.2)
+% ===========================================================================
+
+@article{db:bernstein_1981_concurrency,
+  title   = {Concurrency Control in Distributed Database Systems},
+  author  = {Bernstein, Philip A. and Goodman, Nathan},
+  journal = {ACM Computing Surveys},
+  volume  = {13},
+  number  = {2},
+  pages   = {185--221},
+  year    = {1981},
+  doi     = {10.1145/356842.356846},
+}
+
+% ===========================================================================
+% crypto: — ψηφιακές υπογραφές, πιστοποιητικά, παράγωγα κλειδιών (ΚΕΦ.1 §1.5)
+% ===========================================================================
+
+@article{crypto:johnson_2001_ecdsa,
+  title   = {The Elliptic Curve Digital Signature Algorithm (ECDSA)},
+  author  = {Johnson, Don and Menezes, Alfred and Vanstone, Scott},
+  journal = {International Journal of Information Security},
+  volume  = {1},
+  number  = {1},
+  pages   = {36--63},
+  year    = {2001},
+  doi     = {10.1007/s102070100002},
+}
+
+@techreport{crypto:nist_2023_fips186_5,
+  title       = {Digital Signature Standard (DSS)},
+  author      = {{National Institute of Standards and Technology}},
+  institution = {National Institute of Standards and Technology},
+  number      = {FIPS 186-5},
+  year        = {2023},
+  doi         = {10.6028/nist.fips.186-5},
+}
+
+@techreport{crypto:cooper_2008_rfc5280,
+  title       = {Internet X.509 Public Key Infrastructure Certificate and Certificate
+                 Revocation List (CRL) Profile},
+  author      = {Cooper, D. and Santesson, S. and Farrell, S. and Boeyen, S. and
+                 Housley, R. and Polk, W.},
+  institution = {RFC Editor},
+  number      = {RFC 5280},
+  year        = {2008},
+  doi         = {10.17487/rfc5280},
+}
+
+@techreport{crypto:nystrom_2000_rfc2986,
+  title       = {PKCS \#10: Certification Request Syntax Specification Version 1.7},
+  author      = {Nystrom, M. and Kaliski, B.},
+  institution = {RFC Editor},
+  number      = {RFC 2986},
+  year        = {2000},
+  doi         = {10.17487/rfc2986},
+}
+
+@techreport{crypto:turan_2010_sp800_132,
+  title       = {Recommendation for Password-Based Key Derivation, Part 1: Storage
+                 Applications},
+  author      = {Turan, M. S. and Barker, E. B. and Burr, W. E. and Chen, L.},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-132},
+  year        = {2010},
+  doi         = {10.6028/nist.sp.800-132},
+}
+
+@techreport{crypto:dworkin_2007_sp800_38d,
+  title       = {Recommendation for Block Cipher Modes of Operation: Galois/Counter
+                 Mode (GCM) and GMAC},
+  author      = {Dworkin, M. J.},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-38D},
+  year        = {2007},
+  doi         = {10.6028/nist.sp.800-38d},
+}
+
+% MANUAL: προδιαγραφή W3C, εκτός CrossRef — ο τίτλος, η κατάσταση («Working
+% Draft») και η ημερομηνία διαβάστηκαν από την ίδια τη σελίδα (HTTP 200, 15-08-2026).
+@misc{crypto:w3c_2025_webcrypto,
+  title        = {Web Cryptography Level 2},
+  author       = {{World Wide Web Consortium}},
+  year         = {2025},
+  howpublished = {W3C Working Draft, 22 April 2025},
+  note         = {Ανακτήθηκε 15-08-2026},
+  url          = {https://www.w3.org/TR/webcrypto/},
+}
+
+% ===========================================================================
+% ssi: — αυτοκυρίαρχη ταυτότητα, μοντέλα πορτοφολιού (ΚΕΦ.1 §1.7)
+% ===========================================================================
+
+@article{ssi:muhle_2018_survey,
+  title   = {A survey on essential components of a self-sovereign identity},
+  author  = {M{\"u}hle, Alexander and Gr{\"u}ner, Andreas and
+             Gayvoronskaya, Tatiana and Meinel, Christoph},
+  journal = {Computer Science Review},
+  volume  = {30},
+  pages   = {80--86},
+  year    = {2018},
+  doi     = {10.1016/j.cosrev.2018.10.002},
+}
+
+% --- Κεφάλαιο 2, σχετικές εργασίες (15-08-2026) --------------------------
+
+@article{ssi:degen_2024_walletwars,
+  title   = {Wallet wars or digital public infrastructure? Orchestrating a
+             digital identity data ecosystem from a government perspective},
+  author  = {Degen, Konrad and Teubner, Timm},
+  journal = {Electronic Markets},
+  volume  = {34},
+  number  = {1},
+  pages   = {50},
+  year    = {2024},
+  doi     = {10.1007/s12525-024-00731-1},
+}
+
+@article{ssi:schlatt_2022_kyc,
+  title   = {Designing a Framework for Digital KYC Processes Built on
+             Blockchain-Based Self-Sovereign Identity},
+  author  = {Schlatt, Vincent and Sedlmeir, Johannes and Feulner, Simon
+             and Urbach, Nils},
+  journal = {Information \& Management},
+  volume  = {59},
+  number  = {7},
+  pages   = {103553},
+  year    = {2022},
+  doi     = {10.1016/j.im.2021.103553},
+}
+
+@article{ssi:sedlmeir_2021_digital,
+  title   = {Digital Identities and Verifiable Credentials},
+  author  = {Sedlmeir, Johannes and Smethurst, Reilly and Rieger,
+             Alexander and Fridgen, Gilbert},
+  journal = {Business \& Information Systems Engineering},
+  volume  = {63},
+  number  = {5},
+  pages   = {603--613},
+  year    = {2021},
+  doi     = {10.1007/s12599-021-00722-y},
+}
+
+@article{ssi:sharif_2022_eidas,
+  title   = {The eIDAS Regulation: A Survey of Technological Trends for
+             European Electronic Identity Schemes},
+  author  = {Sharif, Amir and Ranzi, Matteo and Carbone, Roberto and
+             Sciarretta, Giada and Marino, Francesco Antonio and Ranise,
+             Silvio},
+  journal = {Applied Sciences},
+  volume  = {12},
+  number  = {24},
+  pages   = {12679},
+  year    = {2022},
+  doi     = {10.3390/app122412679},
+}
+
+@article{ssi:soltani_2021_survey,
+  title   = {A Survey of Self-Sovereign Identity Ecosystem},
+  author  = {Soltani, Reza and Nguyen, Uyen Trang and An, Aijun},
+  journal = {Security and Communication Networks},
+  volume  = {2021},
+  pages   = {8873429},
+  year    = {2021},
+  doi     = {10.1155/2021/8873429},
+}
+
+@article{ssi:stockburger_2021_transport,
+  title   = {Blockchain-enabled decentralized identity management: The
+             case of self-sovereign identity in public transportation},
+  author  = {Stockburger, Lukas and Kokosioulis, Georgios and Mukkamala,
+             Alivelu and Mukkamala, Raghava Rao and Avital, Michel},
+  journal = {Blockchain: Research and Applications},
+  volume  = {2},
+  number  = {2},
+  pages   = {100014},
+  year    = {2021},
+  doi     = {10.1016/j.bcra.2021.100014},
+}
+
+% ===========================================================================
+% se: — τυπικά μοντέλα λογισμικού· μηχανές πεπερασμένων καταστάσεων (§1.9)
+% ===========================================================================
+
+@article{se:harel_1987_statecharts,
+  title   = {Statecharts: A visual formalism for complex systems},
+  author  = {Harel, David},
+  journal = {Science of Computer Programming},
+  volume  = {8},
+  number  = {3},
+  pages   = {231--274},
+  year    = {1987},
+  doi     = {10.1016/0167-6423(87)90035-9},
+}
+
+% ===========================================================================
+% web: — πρότυπα πλατφόρμας ιστού· αρχιτεκτονική επεκτάσεων (ΚΕΦ.1 §1.8)
+% ===========================================================================
+
+% MANUAL: τεκμηρίωση πλατφόρμας, εκτός CrossRef — ο τίτλος και η διαθεσιμότητα
+% επαληθεύτηκαν με ανάκτηση της ίδιας της σελίδας (HTTP 200, 15-08-2026).
+@misc{web:chrome_2025_mv3,
+  title        = {Extensions / Manifest V3},
+  author       = {{Google}},
+  year         = {2025},
+  howpublished = {Chrome for Developers — Extensions documentation},
+  note         = {Ανακτήθηκε 15-08-2026},
+  url          = {https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3},
+}
+
+% ===========================================================================
+% agri: — γεωργική εφοδιαστική αλυσίδα και ιχνηλασιμότητα
+%          (Μέρος Β, Κεφάλαιο 2, ενότητα 2.1 — προστέθηκε 15-08-2026)
+% ===========================================================================
+
+@article{agri:kamilaris_2019_rise,
+  title   = {The rise of blockchain technology in agriculture and food
+             supply chains},
+  author  = {Kamilaris, Andreas and Fonts, Agusti and Prenafeta-Bold{\'u},
+             Francesc X.},
+  journal = {Trends in Food Science \& Technology},
+  volume  = {91},
+  pages   = {640--652},
+  year    = {2019},
+  doi     = {10.1016/j.tifs.2019.07.034},
+}
+
+% ===========================================================================
+% dapp: — αποκεντρωμένες εφαρμογές, πορτοφόλια περιηγητή, έλεγχος
+%          κλειδιών (Μέρος Β, Κεφάλαιο 2, ενότητα 2.3)
+% ===========================================================================
+
+@article{dapp:barbereau_2023_liability,
+  title   = {Beyond financial regulation of crypto-asset wallet software:
+             In search of secondary liability},
+  author  = {Barbereau, Tom and Bod{\'o}, Bal{\'a}zs},
+  journal = {Computer Law \& Security Review},
+  volume  = {49},
+  pages   = {105829},
+  year    = {2023},
+  doi     = {10.1016/j.clsr.2023.105829},
+}
+
+@article{dapp:kersic_2023_orchestrating,
+  title   = {Orchestrating Digital Wallets for On- and Off-Chain
+             Decentralized Identity Management},
+  author  = {Ker{\v s}i{\v c}, Vid and Vidovi{\v c}, Urban and
+             Vre{\v c}ko, Andra{\v z} and Domajnko, Martin and
+             Turkanovi{\'c}, Muhamed},
+  journal = {IEEE Access},
+  volume  = {11},
+  pages   = {78135--78151},
+  year    = {2023},
+  doi     = {10.1109/access.2023.3299047},
+}
+
+@article{dapp:petcu_2023_web3auth,
+  title   = {A Secure and Decentralized Authentication Mechanism Based on
+             Web 3.0 and Ethereum Blockchain Technology},
+  author  = {Petcu, Adrian and Pahon{\c t}u, Bogdan and Frunzete,
+             M{\u a}d{\u a}lin and Stoichescu, Dan Alexandru},
+  journal = {Applied Sciences},
+  volume  = {13},
+  number  = {4},
+  pages   = {2231},
+  year    = {2023},
+  doi     = {10.3390/app13042231},
+}
+
+@article{dapp:weichbroth_2023_security,
+  title   = {Security of Cryptocurrencies: A View on the State-of-the-Art
+             Research and Current Developments},
+  author  = {Weichbroth, Pawe{\l} and Wereszko, Kacper and Anacka, Helena
+             and Kowal, Jolanta},
+  journal = {Sensors},
+  volume  = {23},
+  number  = {6},
+  pages   = {3155},
+  year    = {2023},
+  doi     = {10.3390/s23063155},
+}
+
+@article{dapp:zheng_2023_survey,
+  title   = {Blockchain-Based Decentralized Application: A Survey},
+  author  = {Zheng, Peilin and Jiang, Zigui and Wu, Jiajing and Zheng,
+             Zibin},
+  journal = {IEEE Open Journal of the Computer Society},
+  volume  = {4},
+  pages   = {121--133},
+  year    = {2023},
+  doi     = {10.1109/ojcs.2023.3251854},
+}
+
+% ===========================================================================
+% priv: — προσωπικά δεδομένα, GDPR, ιδιωτικότητα σε διαπιστευμένα
+%          δίκτυα (Μέρος Β, Κεφάλαιο 2, ενότητα 2.4)
+% ===========================================================================
+
+@article{priv:antwi_2021_fabriccase,
+  title   = {The case of HyperLedger Fabric as a blockchain solution for
+             healthcare applications},
+  author  = {Antwi, McSeth and Adnane, Asma and Ahmad, Farhan and Hussain,
+             Rasheed and Habib ur Rehman, Muhammad and Kerrache, Chaker
+             Abdelaziz},
+  journal = {Blockchain: Research and Applications},
+  volume  = {2},
+  number  = {1},
+  pages   = {100012},
+  year    = {2021},
+  doi     = {10.1016/j.bcra.2021.100012},
+}
+
+@article{priv:finck_2018_dataprotection,
+  title   = {Blockchains and Data Protection in the European Union},
+  author  = {Finck, M.},
+  journal = {European Data Protection Law Review},
+  volume  = {4},
+  number  = {1},
+  pages   = {17--35},
+  year    = {2018},
+  doi     = {10.21552/edpl/2018/1/6},
+}
+
+@article{priv:ma_2019_fabricprivacy,
+  title   = {The privacy protection mechanism of Hyperledger Fabric and
+             its application in supply chain finance},
+  author  = {Ma, Chaoqun and Kong, Xiaolin and Lan, Qiujun and Zhou,
+             Zhongding},
+  journal = {Cybersecurity},
+  volume  = {2},
+  number  = {1},
+  pages   = {5},
+  year    = {2019},
+  doi     = {10.1186/s42400-019-0022-2},
+}
+
+@article{priv:politou_2018_forgetting,
+  title   = {Forgetting personal data and revoking consent under the GDPR:
+             Challenges and proposed solutions},
+  author  = {Politou, Eugenia and Alepis, Efthimios and Patsakis,
+             Constantinos},
+  journal = {Journal of Cybersecurity},
+  volume  = {4},
+  number  = {1},
+  pages   = {tyy001},
+  year    = {2018},
+  doi     = {10.1093/cybsec/tyy001},
+}
+
+@article{priv:stamatellis_2020_healthcare,
+  title   = {A Privacy-Preserving Healthcare Framework Using Hyperledger
+             Fabric},
+  author  = {Stamatellis, Charalampos and Papadopoulos, Pavlos and
+             Pitropakis, Nikolaos and Katsikas, Sokratis and Buchanan,
+             William},
+  journal = {Sensors},
+  volume  = {20},
+  number  = {22},
+  pages   = {6587},
+  year    = {2020},
+  doi     = {10.3390/s20226587},
+}
+
+% ===========================================================================
+% law: — κωδικοποίηση κανονιστικών κανόνων, αλγοριθμική
+%         διακυβέρνηση, έλεγχος (Μέρος Β, Κεφάλαιο 2, ενότητα 2.5)
+% ===========================================================================
+
+@article{law:engin_2019_algogov,
+  title   = {Algorithmic Government: Automating Public Services and
+             Supporting Civil Servants in using Data Science Technologies},
+  author  = {Engin, Zeynep and Treleaven, Philip},
+  journal = {The Computer Journal},
+  volume  = {62},
+  number  = {3},
+  pages   = {448--460},
+  year    = {2019},
+  doi     = {10.1093/comjnl/bxy082},
+}
+
+@article{law:greenstein_2022_ruleoflaw,
+  title   = {Preserving the rule of law in the era of artificial
+             intelligence (AI)},
+  author  = {Greenstein, Stanley},
+  journal = {Artificial Intelligence and Law},
+  volume  = {30},
+  number  = {3},
+  pages   = {291--323},
+  year    = {2022},
+  doi     = {10.1007/s10506-021-09294-4},
+}
+
+@article{law:hildebrandt_2018_algoreg,
+  title   = {Algorithmic regulation and the rule of law},
+  author  = {Hildebrandt, Mireille},
+  journal = {Philosophical Transactions of the Royal Society A:
+             Mathematical, Physical and Engineering Sciences},
+  volume  = {376},
+  number  = {2128},
+  pages   = {20170355},
+  year    = {2018},
+  doi     = {10.1098/rsta.2017.0355},
+}
+
+@article{law:magazzeni_2017_verification,
+  title   = {Validation and Verification of Smart Contracts: A Research
+             Agenda},
+  author  = {Magazzeni, Daniele and McBurney, Peter and Nash, William},
+  journal = {Computer},
+  volume  = {50},
+  number  = {9},
+  pages   = {50--57},
+  year    = {2017},
+  doi     = {10.1109/mc.2017.3571045},
+}
+
+@article{law:rozario_2018_auditing,
+  title   = {Auditing with Smart Contracts},
+  author  = {Rozario, Andrea M. and Vasarhelyi, Miklos A.},
+  journal = {The International Journal of Digital Accounting Research},
+  volume  = {18},
+  pages   = {1--27},
+  year    = {2018},
+  doi     = {10.4192/1577-8517-v18_1},
+}
+
+% ===========================================================================
+% ΕΛΕΓΧΟΣ citation_checker.py — 19-08-2026, Ζέρβα (Μέρος Α), 9 νέες εγγραφές
+%   (bft: ×5, ipfs: ×1, infra: ×3). Επαληθεύτηκαν προγραμματιστικά με άμεση
+%   κλήση CrossRef/OpenAlex/arXiv API (τα ίδια endpoints με το
+%   citation_checker.py, χωρίς rate-limit στο Semantic Scholar από αυτό το
+%   μηχάνημα εκείνη τη στιγμή — εξού και οι σημειώσεις ανά εγγραφή παρακάτω).
+%   Καμία νέα εγγραφή fabric:/crypto: — το Κεφάλαιο 1 επαναχρησιμοποιεί τα ήδη
+%   υπάρχοντα fabric:androulaki_2018_hyperledger, fabric:dinh_2018_untangling,
+%   crypto:cooper_2008_rfc5280.
+% ===========================================================================
+
+% ===========================================================================
+% bft: — βυζαντινή ανοχή σφαλμάτων: PBFT, SmartBFT, Raft (Μέρος Α, ΚΕΦΑΛΑΙΟ 1
+% §1.2–§1.4, §4.3, §9.4)
+% ===========================================================================
+
+@article{bft:lamport_1982_byzantine,
+  title   = {The Byzantine Generals Problem},
+  author  = {Lamport, Leslie and Shostak, Robert and Pease, Marshall},
+  journal = {ACM Transactions on Programming Languages and Systems},
+  volume  = {4},
+  number  = {3},
+  pages   = {382--401},
+  year    = {1982},
+  doi     = {10.1145/357172.357176},
+}
+
+@article{bft:castro_2002_pbft,
+  title   = {Practical Byzantine Fault Tolerance and Proactive Recovery},
+  author  = {Castro, Miguel and Liskov, Barbara},
+  journal = {ACM Transactions on Computer Systems},
+  volume  = {20},
+  number  = {4},
+  pages   = {398--461},
+  year    = {2002},
+  doi     = {10.1145/571637.571640},
+}
+
+@inproceedings{bft:sousa_2018_bftsmart_fabric,
+  title     = {A Byzantine Fault-Tolerant Ordering Service for the Hyperledger
+               Fabric Blockchain Platform},
+  author    = {Sousa, Joao and Bessani, Alysson and Vukolic, Marko},
+  booktitle = {2018 48th Annual IEEE/IFIP International Conference on
+               Dependable Systems and Networks (DSN)},
+  publisher = {IEEE},
+  pages     = {51--58},
+  year      = {2018},
+  doi       = {10.1109/dsn.2018.00018},
+}
+
+@inproceedings{bft:barger_2021_smartbft,
+  title     = {A Byzantine Fault-Tolerant Consensus Library for Hyperledger
+               Fabric},
+  author    = {Barger, Artem and Manevich, Yacov and Meir, Hagar and Tock, Yoav},
+  booktitle = {2021 IEEE International Conference on Blockchain and
+               Cryptocurrency (ICBC)},
+  publisher = {IEEE},
+  pages     = {1--9},
+  year      = {2021},
+  doi       = {10.1109/icbc51069.2021.9461099},
+}
+
+% MANUAL: επαληθεύτηκε μόνο σε OpenAlex (OpenAlex ID W2156580773, χωρίς DOI —
+% το USENIX ATC δεν καταχωρεί DOI για τα papers της περιόδου), το Semantic
+% Scholar απάντησε 429 (rate limit) επανειλημμένα από αυτό το μηχάνημα κατά
+% την επαλήθευση 19-08-2026. Τίτλος/συγγραφείς/έτος/ίδρυμα (Stanford,
+% Ongaro) ταυτίζονται πλήρως· ευρέως γνωστό, πολυπαραπεμπόμενο paper (βραβείο
+% καλύτερου paper στο USENIX ATC 2014).
+@inproceedings{bft:ongaro_2014_raft,
+  title     = {In Search of an Understandable Consensus Algorithm},
+  author    = {Ongaro, Diego and Ousterhout, John},
+  booktitle = {2014 USENIX Annual Technical Conference (USENIX ATC 14)},
+  publisher = {USENIX Association},
+  year      = {2014},
+}
+
+% --- Κεφάλαιο 2, §2.4 μελέτες επίδοσης διαπιστευμένων δικτύων (19-08-2026) ---
+% Ίδιο πρόθεμα bft: — θεματικά συνεχίζει το πρωτόκολλο συναίνεσης του Κεφ.1,
+% εδώ όμως εμπειρικές μελέτες επίδοσης, όχι ορισμός πρωτοκόλλου.
+
+@inproceedings{bft:thakkar_2018_fabric_benchmark,
+  title     = {Performance Benchmarking and Optimizing Hyperledger Fabric
+               Blockchain Platform},
+  author    = {Thakkar, Parth and Nathan, Senthil and Viswanathan, Balaji},
+  booktitle = {2018 IEEE 26th International Symposium on Modeling, Analysis,
+               and Simulation of Computer and Telecommunication Systems
+               (MASCOTS)},
+  publisher = {IEEE},
+  pages     = {264--276},
+  year      = {2018},
+  doi       = {10.1109/mascots.2018.00034},
+}
+
+@inproceedings{bft:baliga_2018_fabric_performance,
+  title     = {Performance Characterization of Hyperledger Fabric},
+  author    = {Baliga, Arati and Solanki, Nitesh and Verekar, Shubham and
+               Pednekar, Amol and Kamat, Pandurang and Chatterjee, Siddhartha},
+  booktitle = {2018 Crypto Valley Conference on Blockchain Technology (CVCBT)},
+  publisher = {IEEE},
+  pages     = {65--74},
+  year      = {2018},
+  doi       = {10.1109/cvcbt.2018.00013},
+}
+
+@inproceedings{bft:wang_2020_fabric_bottleneck,
+  title     = {Performance Characterization and Bottleneck Analysis of
+               Hyperledger Fabric},
+  author    = {Wang, Canhui and Chu, Xiaowen},
+  booktitle = {2020 IEEE 40th International Conference on Distributed
+               Computing Systems (ICDCS)},
+  publisher = {IEEE},
+  pages     = {1281--1286},
+  year      = {2020},
+  doi       = {10.1109/icdcs47774.2020.00165},
+}
+
+@inproceedings{bft:nakaike_2020_fabric_goleveldb,
+  title     = {Hyperledger Fabric Performance Characterization and
+               Optimization Using GoLevelDB Benchmark},
+  author    = {Nakaike, Takuya and Zhang, Qi and Ueda, Yohei and
+               Inagaki, Tatsushi and Ohara, Moriyoshi},
+  booktitle = {2020 IEEE International Conference on Blockchain and
+               Cryptocurrency (ICBC)},
+  publisher = {IEEE},
+  pages     = {1--9},
+  year      = {2020},
+  doi       = {10.1109/icbc48266.2020.9169454},
+}
+
+% ===========================================================================
+% ipfs: — IPFS, διευθυνσιοδότηση περιεχομένου, Kubo (Μέρος Α, ΚΕΦΑΛΑΙΟ 1
+% §1.10, §6)
+% ===========================================================================
+
+% MANUAL: arXiv preprint, όχι peer-reviewed journal/conference — επαληθεύτηκε
+% απευθείας στο δικό του export.arxiv.org API (πρωτογενής πηγή για
+% αναγνωριστικά arXiv), όχι μέσω δευτερεύουσας βάσης. Τίτλος/συγγραφέας/έτος
+% ταυτίζονται πλήρως (arXiv:1407.3561, Juan Benet, 14-07-2014). Ευρέως
+% γνωστό, θεμελιώδες paper για το IPFS (πάνω από 3.000 παραπομπές).
+@misc{ipfs:benet_2014_ipfs,
+  title        = {IPFS - Content Addressed, Versioned, P2P File System},
+  author       = {Benet, Juan},
+  year         = {2014},
+  howpublished = {arXiv:1407.3561},
+  eprint       = {1407.3561},
+  archiveprefix = {arXiv},
+  doi          = {10.48550/arXiv.1407.3561},
+}
+
+% ===========================================================================
+% infra: — ΝΕΟ ΠΡΟΘΕΜΑ, δηλώθηκε 19-08-2026 από τη Ζέρβα (Μέρος Α) κατά
+% ΟΔΗΓΙΕΣ_ΓΙΑ_ΤΟ_CLAUDΕ.md §5.1: ενορχήστρωση εμπορευματοκιβωτίων και
+% παρατηρησιμότητα κατανεμημένων συστημάτων — θέματα που δεν καλύπτονται από
+% κανένα υπάρχον πρόθεμα. Αφορά ΚΕΦΑΛΑΙΟ 1 §1.8–§1.9, Κεφάλαιο 5, Κεφάλαιο 7.
+% ===========================================================================
+
+% MANUAL: επαληθεύτηκε μόνο σε OpenAlex (χωρίς DOI — Linux Journal δεν
+% καταχωρεί DOI), το Semantic Scholar απάντησε 429 (rate limit) επανειλημμένα
+% από αυτό το μηχάνημα κατά την επαλήθευση 19-08-2026. Τίτλος/συγγραφέας/έτος/
+% τεύχος ταυτίζονται πλήρως· κλασικό, ευρέως παραπεμπόμενο άρθρο-εισαγωγή στο
+% Docker.
+@article{infra:merkel_2014_docker,
+  title   = {Docker: lightweight Linux containers for consistent development
+             and deployment},
+  author  = {Merkel, Dirk},
+  journal = {Linux Journal},
+  volume  = {2014},
+  number  = {239},
+  pages   = {2},
+  year    = {2014},
+}
+
+@article{infra:gregg_2012_use_method,
+  title   = {Thinking Methodically about Performance},
+  author  = {Gregg, Brendan},
+  journal = {Queue},
+  volume  = {10},
+  number  = {12},
+  pages   = {40--51},
+  year    = {2012},
+  doi     = {10.1145/2405116.2413037},
+}
+
+% MANUAL: τεχνικό blog, εκτός CrossRef/OpenAlex/Semantic Scholar — δεν υπάρχει
+% ακαδημαϊκό paper για τη μέθοδο RED (σε αντίθεση με τη USE method παραπάνω).
+% Ο τίτλος και η ημερομηνία επαληθεύτηκαν με ανάκτηση της ίδιας της σελίδας
+% (19-08-2026). Η ίδια η μέθοδος αποδίδεται στον Tom Wilkie (Weaveworks,
+% αργότερα Grafana Labs), όπως αναφέρεται ρητά μέσα στο ίδιο το άρθρο· το
+% άρθρο υπογράφεται από τον εκδοτικό οργανισμό.
+@misc{infra:grafana_2018_red_method,
+  title        = {The RED Method: How to Instrument Your Services},
+  author       = {{Grafana Labs}},
+  year         = {2018},
+  howpublished = {Grafana Labs Blog},
+  note         = {Δημοσιεύτηκε 03-08-2018, ανακτήθηκε 19-08-2026},
+  url          = {https://grafana.com/blog/the-red-method-how-to-instrument-your-services/},
+}
+
+% --- Κεφάλαιο 2, §2.5 πρακτικές ενορχήστρωσης/ανάπτυξης δικτύων Fabric
+% (19-08-2026) ---
+
+@inproceedings{infra:mathwale_2023_ahfd,
+  title     = {AHFD: A Framework for Deployment and Management of Hyperledger
+               Fabric Enterprise Blockchain},
+  author    = {Mathwale, Rupsingh},
+  booktitle = {2023 International Conference on Data Science and Network
+               Security (ICDSNS)},
+  publisher = {IEEE},
+  pages     = {1--4},
+  year      = {2023},
+  doi       = {10.1109/icdsns58469.2023.10245496},
+}
+
+@inproceedings{infra:yu_2024_autodeploy,
+  title     = {Automatic Deployment of Hyperledger Fabric Frameworks},
+  author    = {Yu, Hailong and Wang, Chen and Wang, Zhilin and Xing, Shusong},
+  booktitle = {2024 3rd International Conference on Computer Applications
+               Technology (CCAT)},
+  publisher = {IEEE},
+  pages     = {61--67},
+  year      = {2024},
+  doi       = {10.1109/ccat64370.2024.00020},
+}
+
+% ===========================================================================
+% agrifood: — ΝΕΟ ΠΡΟΘΕΜΑ, δηλώθηκε 19-08-2026 από τη Ζέρβα (Μέρος Α):
+% εφαρμογές blockchain στον αγροδιατροφικό τομέα και στις γεωργικές ενισχύσεις
+% (ΚΕΦΑΛΑΙΟ 2 §2.2). Διακριτό από το πρόθεμα agri: του Μέρους Β (γεωργική
+% εφοδιαστική αλυσίδα, Κεφάλαιο 2 του Μέρους Β) — διαφορετική οπτική, δικό
+% του πρόθεμα ώστε να μη συγκρουστεί.
+% ===========================================================================
+
+@article{agrifood:kamilaris_2019_rise,
+  title   = {The rise of blockchain technology in agriculture and food
+             supply chains},
+  author  = {Kamilaris, Andreas and Fonts, Agusti and
+             Prenafeta-Bold{\'u}, Francesc X.},
+  journal = {Trends in Food Science \& Technology},
+  volume  = {91},
+  pages   = {640--652},
+  year    = {2019},
+  doi     = {10.1016/j.tifs.2019.07.034},
+}
+
+% MANUAL: επαληθεύτηκε πλήρως στο CrossRef (DOI, τίτλος, συγγραφείς, τεύχος —
+% 100% ταύτιση)· το OpenAlex δεν το έχει ακόμη ευρετηριάσει, αναμενόμενο για
+% paper δημοσιευμένο 14-11-2025 (καθυστέρηση ευρετηρίασης, όχι πρόβλημα πηγής).
+@inproceedings{agrifood:ghai_2025_comparative,
+  title     = {A Comparative Study of Blockchain Platforms for Transparent
+               Agricultural Food Supply Chains: Evaluating Ethereum, Solana,
+               Hyperledger Fabric, VeChain, Corda, Zcash and Monero},
+  author    = {Ghai, Rajiv and Bisht, Anil Kumar},
+  booktitle = {2025 14th International Conference on System Modeling \&
+               Advancement in Research Trends (SMART)},
+  publisher = {IEEE},
+  pages     = {286--293},
+  year      = {2025},
+  doi       = {10.1109/smart66937.2025.11389672},
+}
+
+@inproceedings{agrifood:marchese_2021_agrifood_fabric,
+  title     = {An Agri-Food Supply Chain Traceability Management System
+               based on Hyperledger Fabric Blockchain},
+  author    = {Marchese, Angelo and Tomarchio, Orazio},
+  booktitle = {Proceedings of the 23rd International Conference on
+               Enterprise Information Systems},
+  publisher = {SCITEPRESS - Science and Technology Publications},
+  pages     = {648--658},
+  year      = {2021},
+  doi       = {10.5220/0010447606480658},
+}
+
+% ===========================================================================
+% plat: — ΝΕΟ ΠΡΟΘΕΜΑ, δηλώθηκε 19-08-2026 από τη Ζέρβα (Μέρος Α): συγκριτική
+% αποτίμηση πλατφορμών διαπιστευμένου/κοινοπρακτικού blockchain — Fabric,
+% Corda, Quorum, Besu (ΚΕΦΑΛΑΙΟ 2 §2.3).
+% ===========================================================================
+
+% MANUAL: επαληθεύτηκε πλήρως στο CrossRef (DOI, τίτλος, συγγραφείς, τεύχος —
+% 100% ταύτιση)· το OpenAlex δεν το έχει ακόμη ευρετηριάσει, αναμενόμενο για
+% paper δημοσιευμένο 02-04-2025 (καθυστέρηση ευρετηρίασης, όχι πρόβλημα πηγής).
+@inproceedings{plat:dar_2025_enterprise_comparison,
+  title     = {Enterprise Blockchain: Analyzing Hyperledger Fabric, Corda,
+               Quorum and Ethereum for Business Innovation},
+  author    = {Dar, Arshad Ahmad and Reegu, Faheem Ahmad and
+               Ahmed, Sarfaraz and Hussain, Gousiya},
+  booktitle = {2025 12th International Conference on Computing for
+               Sustainable Global Development (INDIACom)},
+  publisher = {IEEE},
+  pages     = {1--6},
+  year      = {2025},
+  doi       = {10.23919/indiacom66777.2025.11115597},
+}

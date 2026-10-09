@@ -1,0 +1,34 @@
+{
+  "name": "opekepe-tests",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Κεντρικό, αυτόνομο test package — ΔΕΝ είναι dependency κανενός frontends/*/package.json ούτε το αντίστροφο. Runtime peers (react, react-dom, axios, @tanstack/react-query, zustand) εδώ πιάνουν ΙΔΙΑ (pinned) version με το frontends/farmer-portal/package.json ώστε ο κώδικας που εισάγεται από εκεί να συμπεριφέρεται ίδια· βλ. README.md.",
+  "scripts": {
+    "test:unit:frontend": "vitest run --config vitest.config.ts unit/frontend",
+    "test:regression": "vitest run --config vitest.config.ts regression",
+    "test:e2e": "playwright test",
+    "test:e2e:wallet:lock": "node --experimental-strip-types unit/frontend/wallet-extension/e2e/lock-flow.e2e.ts",
+    "test:e2e:wallet:sign": "node --experimental-strip-types unit/frontend/wallet-extension/e2e/sign-flow.e2e.ts",
+    "test:e2e:wallet": "npm run test:e2e:wallet:lock && npm run test:e2e:wallet:sign",
+    "test:e2e:wallet:capture-evangelia": "node --experimental-strip-types unit/frontend/wallet-extension/e2e/capture-evangelia-wallet.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.101.0",
+    "axios": "1.17.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zustand": "5.0.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "22.19.3",
+    "fake-indexeddb": "6.2.5",
+    "jsdom": "29.1.1",
+    "react-router-dom": "^7.17.0",
+    "vitest": "4.1.10"
+  }
+}

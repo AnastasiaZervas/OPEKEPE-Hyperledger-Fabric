@@ -1,0 +1,26 @@
+# golangci-lint v2 config — τρέχει πάνω σε backends/ και chaincodes/ (βλ. run.sh).
+# govet/staticcheck/errcheck/ineffassign/unused είναι ήδη ενεργά by default στο v2
+# (standard set) — μόνο το gosec χρειάζεται ρητό enable.
+version: "2"
+linters:
+  enable:
+    - gosec
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - node_modules
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

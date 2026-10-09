@@ -1,0 +1,36 @@
+{
+  "measurement": "M-4 orderer failover / recovery",
+  "label": "opekepe-prod",
+  "answers": ["EE-5", "EE-1"],
+  "environment": {
+    "runAt": "2026-09-04T18:08:47.683Z",
+    "hostname": "stone",
+    "kernel": "6.1.0-49-amd64",
+    "mode": "prod",
+    "selfOrg": "opekepe",
+    "consenters": 4,
+    "ordererType": "BFT",
+    "batchTimeout": "2s",
+    "gitCommit": "d5b9e39",
+    "prometheus": true
+},
+  "meta": {
+    "targetContainer": "opekepe-orderer0-1",
+    "consenters": 4,
+    "byzantineTolerance": 1,
+    "loadRateTps": 5,
+    "loadEnabled": true,
+    "observeSeconds": 180,
+    "leaderLogLine": "2026-09-04 17:53:45.383 UTC 005c INFO [orderer.consensus.smartbft.consensus] startView -> Starting view with number 2, sequence 1184, and decisions 1182 channel=subsidychannel"
+  },
+  "results": {
+    "heightBefore": 1184,
+    "tKillUnixMs": 1788545150617,
+    "tUserUnixMs": null,
+    "tMetricUnixS": 1788545155,
+    "ledgerStallMs": 59,
+    "recovered": true,
+    "catchupAfterRestartMs": 88,
+    "ee5Verdict": "ο χρήστης δεν είδε τίποτα — η βλάβη απορροφήθηκε πλήρως"
+  }
+}
